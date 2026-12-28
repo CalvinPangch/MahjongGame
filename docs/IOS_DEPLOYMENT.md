@@ -17,7 +17,7 @@ Project > Export > iOS:
 | Field | Set to |
 |---|---|
 | App Store Team ID | your 10-character team ID |
-| Bundle Identifier | your own, replacing `com.example.mahjong` |
+| Bundle Identifier | already set to `com.calvinpangch.mahjong` |
 
 `docs`, `tests`, `art_source` and `addons/godot_ai` are already excluded, and the Godot AI
 plugin removes its own autoload during export.

@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+/build/
+export_credentials.cfg
+*.blend1
+
+# Local development tools
+.claude/
+/addons/godot_ai/
+/addons/.godot_ai_update/
+/addons/ziva_agent/

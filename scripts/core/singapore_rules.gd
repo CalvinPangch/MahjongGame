@@ -1,6 +1,6 @@
 class_name SingaporeRules
 extends RuleSet
-## Jade Table's Singapore house rules. Points on the result card are tai.
+## The game's Singapore house rules. Points on the result card are tai.
 ## The score ledger uses chips. No mid-hand side payments.
 
 # English, simplified Chinese, traditional Chinese, tai.

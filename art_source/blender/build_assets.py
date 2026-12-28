@@ -1,4 +1,4 @@
-"""Builds every Jade Table model procedurally and exports GLB. Run inside Blender:
+"""Builds every Mahjong model procedurally and exports GLB. Run inside Blender:
    exec(open(r"<project>/art_source/blender/build_assets.py").read())
 Sets ROOT to the project folder first if __file__ is unavailable."""
 import bpy, bmesh, math, os

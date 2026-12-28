@@ -20,7 +20,7 @@ var _cover := Control.new()
 var _splash := Control.new()
 var _loading := Control.new()
 var _fan: Array[TileIcon] = []
-var _title := UiKit.title("Jade Table", 62)
+var _title := UiKit.title("Mahjong", 62)
 var _winds := UiKit.hbox(14)
 var _status := UiKit.label("Preparing the table", 16)
 var _percent := UiKit.label("", 16, UiKit.GOLD, 650)
@@ -116,7 +116,7 @@ func _build_loading() -> void:
 	col.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	col.custom_minimum_size.x = 386
 	safe.add_child(col)
-	var title := UiKit.title("Jade Table", 35)
+	var title := UiKit.title("Mahjong", 35)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
 	var row := UiKit.hbox(8)

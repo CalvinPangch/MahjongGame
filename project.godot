@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Jade Table"
+config/name="Mahjong"
 config/description="Zung Jung Mahjong for one player against three AI opponents."
 config/version="0.1.0"
 run/main_scene="res://scenes/boot.tscn"

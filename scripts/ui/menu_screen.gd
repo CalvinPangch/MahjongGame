@@ -57,14 +57,14 @@ func _build_home() -> void:
 	_home.add_child(district)
 	var name_row := UiKit.hbox(12)
 	name_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	var title := UiKit.title("Jade Table", 48)
+	var title := UiKit.title("Mahjong", 48)
 	title.add_theme_color_override("font_shadow_color", Color("7e271a"))
 	title.add_theme_constant_override("shadow_offset_y", 2)
 	name_row.add_child(title)
 	var seal := PanelContainer.new()
 	seal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	seal.add_theme_stylebox_override("panel", UiKit.box(UiKit.RED, 3, UiKit.GOLD, Vector2(3, 2)))
-	var stamp := UiKit.title("玉\n桌", 17)
+	var stamp := UiKit.title("麻\n將", 17)
 	stamp.add_theme_constant_override("line_spacing", -2)
 	seal.add_child(stamp)
 	name_row.add_child(seal)

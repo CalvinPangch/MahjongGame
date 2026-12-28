@@ -42,7 +42,7 @@ const TEXT := {
 	"Mouse": ["鼠", "鼠"],
 	"Rooster": ["鸡", "雞"],
 	"Centipede": ["蜈蚣", "蜈蚣"],
-	"Jade Table": ["玉桌麻将", "玉桌麻將"],
+	"Mahjong": ["麻将", "麻將"],
 	"K O W L O O N    •    1 9 7 6": ["九 龙    •    1 9 7 6", "九 龍    •    1 9 7 6"],
 	"Zung Jung Mahjong": ["中庸麻将", "中庸麻將"],
 	"Continue match": ["继续对局", "繼續對局"],

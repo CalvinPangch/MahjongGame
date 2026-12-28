@@ -17,16 +17,16 @@ Project > Export > iOS:
 | Field | Set to |
 |---|---|
 | App Store Team ID | your 10-character team ID |
-| Bundle Identifier | your own, replacing `com.example.jadetable` |
+| Bundle Identifier | your own, replacing `com.example.mahjong` |
 
 `docs`, `tests`, `art_source` and `addons/godot_ai` are already excluded, and the Godot AI
 plugin removes its own autoload during export.
 
 ## 2. Export and run
 
-1. Export Project > `build/ios/JadeTable.ipa`, release mode. With "Export Project Only" on,
+1. Export Project > `build/ios/Mahjong.ipa`, release mode. With "Export Project Only" on,
    this writes an Xcode project beside it.
-2. Open `build/ios/JadeTable.xcodeproj`.
+2. Open `build/ios/Mahjong.xcodeproj`.
 3. Target > Signing & Capabilities: tick "Automatically manage signing" and pick your team.
 4. Plug in the iPhone, enable Developer Mode (Settings > Privacy & Security), select it, Run.
 

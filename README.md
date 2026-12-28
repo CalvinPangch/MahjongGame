@@ -1,4 +1,4 @@
-# Jade Table
+# Mahjong
 
 Four-player Mahjong for iPhone: one person against three AI opponents, scored with
 Zung Jung v3.3. Godot 4.8, GDScript, Mobile renderer.

@@ -15,6 +15,6 @@ Press **F5** in Godot to play. The game window opens at iPhone 14 Pro Max propor
 On a fresh checkout, run `godot --headless --path . --import` first.
 
 - [Architecture, and adding a rule set](docs/ARCHITECTURE.md)
-- [iPhone build, signing and TestFlight](docs/IOS_DEPLOYMENT.md)
+- [Publishing to TestFlight and the App Store](docs/IOS_DEPLOYMENT.md)
 - [Regenerating art, models and sound](docs/ASSETS.md)
 - [Progress and known limits](docs/PROGRESS.md)

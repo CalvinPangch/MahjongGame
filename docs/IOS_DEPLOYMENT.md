@@ -1,51 +1,75 @@
-# iPhone build and TestFlight
+# Publishing to the App Store
 
-This needs a Mac with Xcode. It has not been done yet: no build of this game has run on an
-iPhone.
+GitHub Actions tests the game, builds it on a cloud Mac, signs it and uploads it to App Store
+Connect (`.github/workflows/ios.yml`). You do not need your own Mac.
 
-## Before you start
+Not proven yet: no build has been signed, uploaded or run on an iPhone.
 
-- Mac with a current Xcode, and Godot 4.8 with its export templates
-  (Editor > Manage Export Templates).
-- Your own Apple ID runs the game on your phone for 7 days at a time. TestFlight and the App
-  Store need the Apple Developer Program (US$99 a year).
-
-## 1. Fill in your identity
-
-Project > Export > iOS:
-
-| Field | Set to |
+| What you do | What runs |
 |---|---|
-| App Store Team ID | your 10-character team ID |
-| Bundle Identifier | already set to `com.calvinpangch.mahjong` |
+| Push to `main` | Tests and an unsigned iPhone build. Nothing is uploaded. |
+| Push a tag such as `v1.0.0` | The same, then sign and upload as version 1.0.0 |
+| Actions > iOS > Run workflow | The same, with "Upload to App Store Connect" as a choice |
 
-`docs`, `tests`, `art_source` and `addons/godot_ai` are already excluded, and the Godot AI
-plugin removes its own autoload during export.
+An upload reaches TestFlight only. Releasing to the public stays a manual step in App Store
+Connect.
 
-## 2. Export and run
+## One-time setup
 
-1. Export Project > `build/ios/Mahjong.ipa`, release mode. With "Export Project Only" on,
-   this writes an Xcode project beside it.
-2. Open `build/ios/Mahjong.xcodeproj`.
-3. Target > Signing & Capabilities: tick "Automatically manage signing" and pick your team.
-4. Plug in the iPhone, enable Developer Mode (Settings > Privacy & Security), select it, Run.
+1. **Join the Apple Developer Program** (US$99 a year) and note your Team ID, under
+   Membership details at developer.apple.com/account.
+2. **Register the app ID** at developer.apple.com > Certificates, Identifiers & Profiles >
+   Identifiers: an App ID with the explicit bundle ID `com.calvinpangch.mahjong`. No
+   capabilities are needed.
+3. **Create the app** at appstoreconnect.apple.com > Apps > New App: iOS, that bundle ID, and
+   a store name nobody else uses.
+4. **Create an API key** at App Store Connect > Users and Access > Integrations > App Store
+   Connect API > Team Keys. Role: **Admin**, which cloud signing requires. Download the `.p8`
+   file; Apple lets you do that once.
+5. **Add the secrets** on GitHub: Settings > Environments > New environment, named
+   `app-store`, then Add environment secret for each:
 
-## 3. Check on the phone
+| Secret | Value |
+|---|---|
+| `APPLE_TEAM_ID` | 10-character Team ID |
+| `APP_STORE_CONNECT_KEY_ID` | Key ID shown beside the key |
+| `APP_STORE_CONNECT_ISSUER_ID` | Issuer ID shown above the key list |
+| `APP_STORE_CONNECT_KEY_P8` | The whole text of the `.p8` file, including the BEGIN and END lines |
+
+In the same environment, add yourself under Required reviewers. Every upload then waits for
+your approval.
+
+Never commit the `.p8` file. This repository is public, and that key can manage the whole
+developer account. If it leaks, revoke it in App Store Connect.
+
+## Publish
+
+```
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The build number is the workflow's run number, so it always goes up. When Apple finishes
+processing, the build appears under TestFlight. After testing, add it to a version in App
+Store Connect and press Submit for Review.
+
+For App Privacy, answer "Data Not Collected": saves stay on the device. The app runs on iPad as
+well as iPhone, so the store listing needs iPad screenshots too.
+
+## Check on a real iPhone before release
 
 - [ ] Only landscape, both ways round; nothing under the Dynamic Island or home indicator
 - [ ] Tiles easy to tap; haptics on select, discard and claims
-- [ ] Steady 60 FPS during the shuffle and deal (Xcode > Debug navigator)
+- [ ] Steady 60 FPS during the shuffle and deal
 - [ ] Phone stays cool over a full match
 - [ ] Take a call or swipe away mid-hand, then reopen: Continue match returns to the same spot
 - [ ] Silent switch and other audio behave as you expect
 
-## 4. TestFlight
+## With your own Mac instead
 
-1. App Store Connect > Apps > New App, using the same bundle identifier.
-2. Xcode: destination "Any iOS Device", Product > Archive, Distribute App > App Store Connect.
-3. Answer the encryption question. The game uses no networking or custom encryption.
-4. App Privacy: "Data Not Collected". Saves stay on the device.
-5. Add testers in the TestFlight tab. Raise `application/version` for each upload.
+A free Apple ID runs the game on your own phone for 7 days at a time. Set your Team ID in
+Project > Export > iOS, export to `build/ios/Mahjong.ipa`, open `build/ios/Mahjong.xcodeproj`,
+turn on automatic signing, enable Developer Mode on the iPhone and press Run.
 
 ## Before the App Store
 
@@ -55,3 +79,13 @@ or show ads, ask the author (Alan Kwan) or a lawyer first.
 
 Fonts are under the SIL Open Font License; include the licence texts from `assets/fonts` in
 an acknowledgements screen or your support page.
+
+## If it fails
+
+| Message | Fix |
+|---|---|
+| Add these secrets to the app-store environment | Step 5 |
+| Cloud signing permission error | The API key's role is not Admin |
+| No profiles for 'com.calvinpangch.mahjong' were found | Step 2, or a wrong Team ID |
+| Error finding app record | Step 3 |
+| SDK version issue | Apple raised its minimum Xcode; change `macos-26` to a newer image |
